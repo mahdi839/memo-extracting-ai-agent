@@ -8,45 +8,47 @@ import { Prisma } from "@/generated/prisma/client";
 import { productSchema } from "@/lib/validations/product";
 
 export type ProductFormState = {
-  errors?: Record<string, string[] | undefined>;
+    errors?: Record<string, string[] | undefined>;
+    values?: Record<string, string>;
 };
 
 export async function createProduct(
-  prevState: ProductFormState,
-  formData: FormData,
+    prevState: ProductFormState,
+    formData: FormData,
 ): Promise<ProductFormState> {
-  const result = productSchema.safeParse(Object.fromEntries(formData));
+    const values = Object.fromEntries(formData) as Record<string, string>;
+    const result = productSchema.safeParse(values);
 
-  if (!result.success) {
-    return { errors: z.flattenError(result.error).fieldErrors };
-  }
-
-  const { categoryName, ...data } = result.data;
-
-  try {
-    await prisma.product.create({
-      data: {
-        ...data,
-        category: categoryName
-          ? {
-              connectOrCreate: {
-                where: { name: categoryName },
-                create: { name: categoryName },
-              },
-            }
-          : undefined,
-      },
-    });
-  } catch (error) {
-    if (
-      error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === "P2002"
-    ) {
-      return { errors: { sku: ["A product with this SKU already exists"] } };
+    if (!result.success) {
+        return { errors: z.flattenError(result.error).fieldErrors, values };
     }
-    throw error;
-  }
 
-  revalidatePath("/products");
-  redirect("/products");
+    const { categoryName, ...data } = result.data;
+
+    try {
+        await prisma.product.create({
+            data: {
+                ...data,
+                category: categoryName
+                    ? {
+                        connectOrCreate: {
+                            where: { name: categoryName },
+                            create: { name: categoryName },
+                        },
+                    }
+                    : undefined,
+            },
+        });
+    } catch (error) {
+        if (
+            error instanceof Prisma.PrismaClientKnownRequestError &&
+            error.code === "P2002"
+        ) {
+            return { errors: { sku: ["A product with this SKU already exists"] } };
+        }
+        throw error;
+    }
+
+    revalidatePath("/products");
+    redirect("/products");
 }
