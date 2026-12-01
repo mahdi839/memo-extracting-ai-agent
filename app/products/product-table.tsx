@@ -5,7 +5,7 @@ export default async function ProductTable() {
         include:{category:true},
         orderBy:{createdAt:"desc"}
     })
-    if(products.length ==0){
+    if(products.length === 0){
         return <p className='text-gray-500'>No Products Found</p>
     }
   return (
