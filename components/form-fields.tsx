@@ -118,7 +118,7 @@ export function TextareaField({
         defaultValue={defaultValue}
         placeholder={placeholder}
         aria-invalid={invalid || undefined}
-        className="min-h-28 bg-white shadow-xs"
+        className="min-h-16 bg-white shadow-xs"
       />
       {invalid ? (
         <FieldError errors={toFieldErrors(errors)} />

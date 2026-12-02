@@ -21,7 +21,7 @@ export default function PageHeader({
   icon: Icon,
 }: PageHeaderProps) {
   return (
-    <div className="mb-6">
+    <div className="mb-5">
       {backHref && (
         <Link
           href={backHref}

@@ -21,13 +21,7 @@ import { TextareaField, TextField } from "@/components/form-fields";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import {
-  FieldDescription,
-  FieldGroup,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
-} from "@/components/ui/field";
+import { FieldGroup, FieldLegend, FieldSeparator, FieldSet } from "@/components/ui/field";
 import type { ProductFormState } from "./actions";
 
 type ProductFormProps = {
@@ -57,7 +51,7 @@ export default function ProductForm({
         <div className="h-1 bg-linear-to-r from-primary via-[#a23a7c] to-[#d98bb9]" />
 
         {hasErrors && (
-          <div className="px-6 pt-6 sm:px-8">
+          <div className="px-6 pt-5">
             <Alert variant="destructive">
               <AlertCircle />
               <AlertTitle>Some fields need your attention</AlertTitle>
@@ -66,14 +60,10 @@ export default function ProductForm({
           </div>
         )}
 
-        <CardContent className="px-6 py-7 sm:px-8">
-          <FieldGroup className="gap-8">
-            <FormSection
-              icon={Info}
-              title="Basic information"
-              description="What the product is and how you identify it."
-            >
-              <div className="grid gap-5 sm:grid-cols-2">
+        <CardContent className="px-6 py-5">
+          <FieldGroup className="gap-5">
+            <FormSection icon={Info} title="Basic information">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="sm:col-span-2">
                   <TextField
                     label="Product name"
@@ -89,8 +79,7 @@ export default function ProductForm({
                   label="SKU"
                   name="sku"
                   icon={Barcode}
-                  placeholder="e.g. STA-001"
-                  hint="Optional. Must be unique."
+                  placeholder="Optional, unique"
                   defaultValue={values.sku}
                   errors={errors.sku}
                 />
@@ -99,8 +88,7 @@ export default function ProductForm({
                   name="categoryName"
                   icon={Tag}
                   list="category-options"
-                  placeholder="Pick or type a new one"
-                  hint="A new name creates a new category."
+                  placeholder="Pick or type new"
                   defaultValue={values.categoryName}
                   errors={errors.categoryName}
                 />
@@ -114,12 +102,8 @@ export default function ProductForm({
 
             <FieldSeparator />
 
-            <FormSection
-              icon={Wallet}
-              title="Pricing & inventory"
-              description="Use whole numbers for price and quantity."
-            >
-              <div className="grid gap-5 sm:grid-cols-3">
+            <FormSection icon={Wallet} title="Pricing & inventory">
+              <div className="grid gap-4 sm:grid-cols-3">
                 <TextField
                   label="Price"
                   name="price"
@@ -153,15 +137,12 @@ export default function ProductForm({
 
             <FieldSeparator />
 
-            <FormSection
-              icon={FileText}
-              title="Details"
-              description="Optional notes for you and your team."
-            >
+            <FormSection icon={FileText} title="Details">
               <TextareaField
                 label="Description"
                 name="description"
-                placeholder="Anything worth remembering about this product"
+                rows={2}
+                placeholder="Optional notes about this product"
                 defaultValue={values.description}
                 errors={errors.description}
               />
@@ -169,7 +150,7 @@ export default function ProductForm({
           </FieldGroup>
         </CardContent>
 
-        <CardFooter className="flex-col-reverse items-stretch gap-4 border-t bg-muted/40 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <CardFooter className="flex-col-reverse items-stretch gap-3 border-t bg-muted/40 px-6 py-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted-foreground">
             Fields marked <span className="text-destructive">*</span> are required.
           </p>
@@ -196,22 +177,18 @@ export default function ProductForm({
 type FormSectionProps = {
   icon: LucideIcon;
   title: string;
-  description: string;
   children: ReactNode;
 };
 
-function FormSection({ icon: Icon, title, description, children }: FormSectionProps) {
+function FormSection({ icon: Icon, title, children }: FormSectionProps) {
   return (
-    <FieldSet className="gap-5">
-      <div className="flex items-start gap-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
-          <Icon className="size-4" />
+    <FieldSet className="gap-3">
+      <FieldLegend className="mb-3 flex items-center gap-2 text-sm font-semibold">
+        <span className="flex size-6 items-center justify-center rounded-md bg-accent text-primary">
+          <Icon className="size-3.5" />
         </span>
-        <div>
-          <FieldLegend className="mb-0.5">{title}</FieldLegend>
-          <FieldDescription>{description}</FieldDescription>
-        </div>
-      </div>
+        {title}
+      </FieldLegend>
       {children}
     </FieldSet>
   );
