@@ -27,7 +27,7 @@ export default async function DeleteProductConfirm({
   }
 
   return (
-    <div className="max-w-lg overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="max-w-lg overflow-hidden rounded-2xl border border-white/80 bg-white/85 shadow-xl shadow-indigo-950/5 ring-1 ring-indigo-950/5 backdrop-blur-sm">
       <div className="flex gap-4 px-6 py-6">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
           <AlertIcon className="size-5" />

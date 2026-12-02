@@ -1,7 +1,14 @@
 @import "tailwindcss";
 
+/*
+  Dark mode only turns on when an element has the "dark" class.
+  We never add that class, so the site always uses the light theme,
+  even when Windows/macOS is set to dark mode.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #f8f8fa;
+  --background: #f5f7ff;
   --foreground: #18181b;
 }
 
@@ -12,15 +19,13 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #09090b;
-    --foreground: #f4f4f5;
-  }
-}
-
 body {
-  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(1100px 600px at 100% -10%, rgb(199 210 254 / 0.6), transparent 60%),
+    radial-gradient(900px 520px at -5% 105%, rgb(221 214 254 / 0.55), transparent 60%),
+    linear-gradient(180deg, #f8faff 0%, #eef0ff 100%);
+  background-attachment: fixed;
 }

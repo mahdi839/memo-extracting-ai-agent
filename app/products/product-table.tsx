@@ -22,7 +22,7 @@ const sourceBadges: Record<ProductSource, { label: string; className: string }> 
 const numberFormat = new Intl.NumberFormat("en-US");
 
 const cardClass =
-  "overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900";
+  "overflow-hidden rounded-2xl border border-white/80 bg-white/85 shadow-xl shadow-indigo-950/5 ring-1 ring-indigo-950/5 backdrop-blur-sm";
 
 export default async function ProductTable() {
   const products = await prisma.product.findMany({
@@ -54,7 +54,7 @@ export default async function ProductTable() {
     <div className={cardClass}>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-zinc-200 bg-zinc-50/80 text-xs tracking-wide text-zinc-500 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+          <thead className="border-b border-indigo-100 bg-indigo-50/60 text-xs tracking-wide text-zinc-500 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
             <tr>
               <th className="px-5 py-3 font-medium">Product</th>
               <th className="px-5 py-3 font-medium">Category</th>
@@ -71,7 +71,7 @@ export default async function ProductTable() {
               return (
                 <tr
                   key={product.id}
-                  className="transition-colors hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40"
+                  className="transition-colors hover:bg-indigo-50/40 dark:hover:bg-zinc-800/40"
                 >
                   <td className="px-5 py-4">
                     <p className="font-medium text-zinc-900 dark:text-white">{product.name}</p>
