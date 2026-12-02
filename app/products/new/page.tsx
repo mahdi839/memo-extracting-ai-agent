@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { PackagePlus } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import PageHeader from "@/components/page-header";
 import ProductForm from "../product-form";
@@ -27,12 +28,13 @@ async function NewProductForm() {
 
 export default function NewProductPage() {
   return (
-    <div className="w-full max-w-5xl px-4 py-6 md:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-3xl px-4 py-8 md:px-6">
       <PageHeader
+        icon={PackagePlus}
         title="Add product"
-        description="Create a new product in your catalog."
+        description="Fill in the details below to add a product to your catalog."
         backHref="/products"
-        backLabel="Products"
+        backLabel="Back to products"
       />
       <Suspense fallback={<FormSkeleton />}>
         <NewProductForm />

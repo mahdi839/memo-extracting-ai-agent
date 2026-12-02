@@ -3,11 +3,31 @@
 import type { ReactNode } from "react";
 import { useActionState } from "react";
 import Link from "next/link";
-import { AlertCircle, Loader2 } from "lucide-react";
-import Field, { TextareaField } from "@/components/field";
+import type { LucideIcon } from "lucide-react";
+import {
+  AlertCircle,
+  Banknote,
+  Barcode,
+  Boxes,
+  FileText,
+  Info,
+  Loader2,
+  Package,
+  Ruler,
+  Tag,
+  Wallet,
+} from "lucide-react";
+import { TextareaField, TextField } from "@/components/form-fields";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import {
+  FieldDescription,
+  FieldGroup,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+} from "@/components/ui/field";
 import type { ProductFormState } from "./actions";
 
 type ProductFormProps = {
@@ -33,9 +53,11 @@ export default function ProductForm({
 
   return (
     <form action={formAction}>
-      <Card className="gap-0 py-0 shadow-sm shadow-primary/5">
+      <Card className="gap-0 overflow-hidden py-0 shadow-xl shadow-primary/5">
+        <div className="h-1 bg-linear-to-r from-primary via-[#a23a7c] to-[#d98bb9]" />
+
         {hasErrors && (
-          <div className="border-b p-4">
+          <div className="px-6 pt-6 sm:px-8">
             <Alert variant="destructive">
               <AlertCircle />
               <AlertTitle>Some fields need your attention</AlertTitle>
@@ -44,94 +66,127 @@ export default function ProductForm({
           </div>
         )}
 
-        <FormSection
-          title="Basic information"
-          description="What the product is and how you identify it."
-        >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <Field
-                label="Product name"
-                name="name"
-                required
-                placeholder="e.g. Ball Pen"
-                defaultValue={values.name}
-                errors={errors.name}
+        <CardContent className="px-6 py-7 sm:px-8">
+          <FieldGroup className="gap-8">
+            <FormSection
+              icon={Info}
+              title="Basic information"
+              description="What the product is and how you identify it."
+            >
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <TextField
+                    label="Product name"
+                    name="name"
+                    icon={Package}
+                    required
+                    placeholder="e.g. Ball Pen"
+                    defaultValue={values.name}
+                    errors={errors.name}
+                  />
+                </div>
+                <TextField
+                  label="SKU"
+                  name="sku"
+                  icon={Barcode}
+                  placeholder="e.g. STA-001"
+                  hint="Optional. Must be unique."
+                  defaultValue={values.sku}
+                  errors={errors.sku}
+                />
+                <TextField
+                  label="Category"
+                  name="categoryName"
+                  icon={Tag}
+                  list="category-options"
+                  placeholder="Pick or type a new one"
+                  hint="A new name creates a new category."
+                  defaultValue={values.categoryName}
+                  errors={errors.categoryName}
+                />
+                <datalist id="category-options">
+                  {categories.map((category) => (
+                    <option key={category} value={category} />
+                  ))}
+                </datalist>
+              </div>
+            </FormSection>
+
+            <FieldSeparator />
+
+            <FormSection
+              icon={Wallet}
+              title="Pricing & inventory"
+              description="Use whole numbers for price and quantity."
+            >
+              <div className="grid gap-5 sm:grid-cols-3">
+                <TextField
+                  label="Price"
+                  name="price"
+                  type="number"
+                  icon={Banknote}
+                  min={0}
+                  required
+                  placeholder="0"
+                  defaultValue={values.price}
+                  errors={errors.price}
+                />
+                <TextField
+                  label="Quantity"
+                  name="quantity"
+                  type="number"
+                  icon={Boxes}
+                  min={0}
+                  defaultValue={values.quantity ?? "0"}
+                  errors={errors.quantity}
+                />
+                <TextField
+                  label="Unit"
+                  name="unit"
+                  icon={Ruler}
+                  placeholder="pcs, kg, box"
+                  defaultValue={values.unit}
+                  errors={errors.unit}
+                />
+              </div>
+            </FormSection>
+
+            <FieldSeparator />
+
+            <FormSection
+              icon={FileText}
+              title="Details"
+              description="Optional notes for you and your team."
+            >
+              <TextareaField
+                label="Description"
+                name="description"
+                placeholder="Anything worth remembering about this product"
+                defaultValue={values.description}
+                errors={errors.description}
               />
-            </div>
-            <Field
-              label="SKU"
-              name="sku"
-              placeholder="e.g. STA-001"
-              hint="Optional. Must be unique."
-              defaultValue={values.sku}
-              errors={errors.sku}
-            />
-            <Field
-              label="Category"
-              name="categoryName"
-              list="category-options"
-              placeholder="Pick or type a new one"
-              hint="New names create a new category."
-              defaultValue={values.categoryName}
-              errors={errors.categoryName}
-            />
-            <datalist id="category-options">
-              {categories.map((category) => (
-                <option key={category} value={category} />
-              ))}
-            </datalist>
+            </FormSection>
+          </FieldGroup>
+        </CardContent>
+
+        <CardFooter className="flex-col-reverse items-stretch gap-4 border-t bg-muted/40 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="text-xs text-muted-foreground">
+            Fields marked <span className="text-destructive">*</span> are required.
+          </p>
+          <div className="flex gap-3">
+            <Button asChild variant="outline" size="lg" className="flex-1 bg-white sm:flex-none">
+              <Link href="/products">Cancel</Link>
+            </Button>
+            <Button
+              type="submit"
+              size="lg"
+              disabled={pending}
+              className="flex-1 shadow-md shadow-primary/25 sm:min-w-36 sm:flex-none"
+            >
+              {pending && <Loader2 className="animate-spin" />}
+              {pending ? "Saving..." : submitLabel}
+            </Button>
           </div>
-        </FormSection>
-
-        <FormSection title="Pricing & stock" description="Whole numbers only.">
-          <div className="grid gap-5 sm:grid-cols-3">
-            <Field
-              label="Price"
-              name="price"
-              type="number"
-              min={0}
-              required
-              placeholder="0"
-              defaultValue={values.price}
-              errors={errors.price}
-            />
-            <Field
-              label="Quantity"
-              name="quantity"
-              type="number"
-              min={0}
-              defaultValue={values.quantity ?? "0"}
-              errors={errors.quantity}
-            />
-            <Field
-              label="Unit"
-              name="unit"
-              placeholder="pcs, kg, box"
-              defaultValue={values.unit}
-              errors={errors.unit}
-            />
-          </div>
-        </FormSection>
-
-        <FormSection title="Details" description="Anything else worth remembering.">
-          <TextareaField
-            label="Description"
-            name="description"
-            placeholder="Optional notes about this product"
-            defaultValue={values.description}
-            errors={errors.description}
-          />
-        </FormSection>
-
-        <CardFooter className="justify-end gap-3 border-t bg-muted/40 py-4">
-          <Button asChild variant="outline" size="lg">
-            <Link href="/products">Cancel</Link>
-          </Button>
-          <Button type="submit" size="lg" disabled={pending} className="min-w-32">
-            {pending && <Loader2 className="animate-spin" />}
-            {pending ? "Saving..." : submitLabel}
-          </Button>
         </CardFooter>
       </Card>
     </form>
@@ -139,19 +194,25 @@ export default function ProductForm({
 }
 
 type FormSectionProps = {
+  icon: LucideIcon;
   title: string;
   description: string;
   children: ReactNode;
 };
 
-function FormSection({ title, description, children }: FormSectionProps) {
+function FormSection({ icon: Icon, title, description, children }: FormSectionProps) {
   return (
-    <section className="grid gap-6 border-b px-6 py-6 last-of-type:border-b-0 lg:grid-cols-3">
-      <div>
-        <h2 className="text-sm font-semibold">{title}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+    <FieldSet className="gap-5">
+      <div className="flex items-start gap-3">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
+          <Icon className="size-4" />
+        </span>
+        <div>
+          <FieldLegend className="mb-0.5">{title}</FieldLegend>
+          <FieldDescription>{description}</FieldDescription>
+        </div>
       </div>
-      <div className="lg:col-span-2">{children}</div>
-    </section>
+      {children}
+    </FieldSet>
   );
 }

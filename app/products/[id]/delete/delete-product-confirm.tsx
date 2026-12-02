@@ -28,7 +28,7 @@ export default async function DeleteProductConfirm({
   }
 
   return (
-    <Card className="max-w-lg gap-0 py-0 shadow-sm shadow-primary/5">
+    <Card className="gap-0 py-0 shadow-xl shadow-primary/5">
       <CardContent className="flex gap-4 py-6">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive">
           <AlertTriangle className="size-5" />
