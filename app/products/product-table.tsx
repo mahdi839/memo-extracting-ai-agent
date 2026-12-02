@@ -1,28 +1,27 @@
 import Link from "next/link";
+import { Package, Pencil, Plus, Trash2 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import type { ProductSource } from "@/generated/prisma/client";
-import { buttonStyles } from "@/components/button-styles";
-import { PackageIcon, PencilIcon, PlusIcon, TrashIcon } from "@/components/icons";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 const sourceBadges: Record<ProductSource, { label: string; className: string }> = {
-  MANUAL: {
-    label: "Manual",
-    className: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
-  },
-  MEMO_DASHBOARD: {
-    label: "Memo · Dashboard",
-    className: "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300",
-  },
-  MEMO_WHATSAPP: {
-    label: "Memo · WhatsApp",
-    className: "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300",
-  },
+  MANUAL: { label: "Manual", className: "bg-muted text-muted-foreground" },
+  MEMO_DASHBOARD: { label: "Memo · Dashboard", className: "bg-accent text-primary" },
+  MEMO_WHATSAPP: { label: "Memo · WhatsApp", className: "bg-emerald-50 text-emerald-700" },
 };
 
 const numberFormat = new Intl.NumberFormat("en-US");
-
-const cardClass =
-  "overflow-hidden rounded-2xl border border-white/80 bg-white/85 shadow-xl shadow-indigo-950/5 ring-1 ring-indigo-950/5 backdrop-blur-sm";
 
 export default async function ProductTable() {
   const products = await prisma.product.findMany({
@@ -32,128 +31,123 @@ export default async function ProductTable() {
 
   if (products.length === 0) {
     return (
-      <div className={`${cardClass} flex flex-col items-center px-6 py-16 text-center`}>
-        <span className="flex size-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300">
-          <PackageIcon className="size-6" />
+      <Card className="items-center py-16 text-center">
+        <span className="flex size-12 items-center justify-center rounded-full bg-accent text-primary">
+          <Package className="size-6" />
         </span>
-        <h2 className="mt-4 text-base font-semibold text-zinc-900 dark:text-white">
-          No products yet
-        </h2>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          Add your first product to start building your catalog.
-        </p>
-        <Link href="/products/new" className={`${buttonStyles()} mt-6`}>
-          <PlusIcon />
-          Add product
-        </Link>
-      </div>
+        <div>
+          <h2 className="text-base font-semibold">No products yet</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Add your first product to start building your catalog.
+          </p>
+        </div>
+        <Button asChild size="lg">
+          <Link href="/products/new">
+            <Plus />
+            Add product
+          </Link>
+        </Button>
+      </Card>
     );
   }
 
   return (
-    <div className={cardClass}>
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-indigo-100 bg-indigo-50/60 text-xs tracking-wide text-zinc-500 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-            <tr>
-              <th className="px-5 py-3 font-medium">Product</th>
-              <th className="px-5 py-3 font-medium">Category</th>
-              <th className="px-5 py-3 text-right font-medium">Price</th>
-              <th className="px-5 py-3 text-right font-medium">Stock</th>
-              <th className="px-5 py-3 font-medium">Source</th>
-              <th className="px-5 py-3 text-right font-medium">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+    <Card className="gap-0 py-0 shadow-sm shadow-primary/5">
+      <CardHeader className="border-b py-4">
+        <CardTitle>All products</CardTitle>
+        <CardDescription>
+          {products.length} {products.length === 1 ? "product" : "products"}, newest first
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="px-0">
+        <Table>
+          <TableHeader className="bg-muted/60">
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="pl-6">Product</TableHead>
+              <TableHead>Category</TableHead>
+              <TableHead className="text-right">Price</TableHead>
+              <TableHead className="text-right">Stock</TableHead>
+              <TableHead>Source</TableHead>
+              <TableHead className="pr-6 text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {products.map((product) => {
               const source = sourceBadges[product.source];
 
               return (
-                <tr
-                  key={product.id}
-                  className="transition-colors hover:bg-indigo-50/40 dark:hover:bg-zinc-800/40"
-                >
-                  <td className="px-5 py-4">
-                    <p className="font-medium text-zinc-900 dark:text-white">{product.name}</p>
-                    <p className="mt-0.5 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                <TableRow key={product.id}>
+                  <TableCell className="py-3 pl-6">
+                    <p className="font-medium">{product.name}</p>
+                    <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                       {product.sku ?? "No SKU"}
                     </p>
-                  </td>
-                  <td className="px-5 py-4">
+                  </TableCell>
+                  <TableCell>
                     {product.category ? (
-                      <span className="inline-flex rounded-md border border-zinc-200 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-300">
-                        {product.category.name}
-                      </span>
+                      <Badge variant="outline">{product.category.name}</Badge>
                     ) : (
-                      <span className="text-xs text-zinc-400 italic dark:text-zinc-500">
-                        Uncategorized
-                      </span>
+                      <span className="text-xs text-muted-foreground italic">Uncategorized</span>
                     )}
-                  </td>
-                  <td className="px-5 py-4 text-right font-medium text-zinc-900 tabular-nums dark:text-white">
+                  </TableCell>
+                  <TableCell className="text-right font-medium tabular-nums">
                     {numberFormat.format(product.price)}
-                  </td>
-                  <td className="px-5 py-4 text-right text-zinc-700 tabular-nums dark:text-zinc-300">
+                  </TableCell>
+                  <TableCell className="text-right tabular-nums">
                     {numberFormat.format(product.quantity)}
                     {product.unit && (
-                      <span className="ml-1 text-zinc-400 dark:text-zinc-500">{product.unit}</span>
+                      <span className="ml-1 text-muted-foreground">{product.unit}</span>
                     )}
-                  </td>
-                  <td className="px-5 py-4">
-                    <span
-                      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${source.className}`}
-                    >
-                      {source.label}
-                    </span>
-                  </td>
-                  <td className="px-5 py-4">
+                  </TableCell>
+                  <TableCell>
+                    <Badge className={source.className}>{source.label}</Badge>
+                  </TableCell>
+                  <TableCell className="pr-6">
                     <div className="flex justify-end gap-2">
-                      <Link
-                        href={`/products/${product.id}/edit`}
-                        className={buttonStyles({ variant: "secondary", size: "sm" })}
-                      >
-                        <PencilIcon className="size-3.5" />
-                        Edit
-                      </Link>
-                      <Link
-                        href={`/products/${product.id}/delete`}
-                        className={buttonStyles({ variant: "dangerSoft", size: "sm" })}
-                      >
-                        <TrashIcon className="size-3.5" />
-                        Delete
-                      </Link>
+                      <Button asChild variant="outline" size="sm">
+                        <Link href={`/products/${product.id}/edit`}>
+                          <Pencil />
+                          Edit
+                        </Link>
+                      </Button>
+                      <Button asChild variant="destructive" size="sm">
+                        <Link href={`/products/${product.id}/delete`}>
+                          <Trash2 />
+                          Delete
+                        </Link>
+                      </Button>
                     </div>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               );
             })}
-          </tbody>
-        </table>
-      </div>
-      <div className="border-t border-zinc-200 px-5 py-3 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-        {products.length} {products.length === 1 ? "product" : "products"}
-      </div>
-    </div>
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
   );
 }
 
 export function ProductTableSkeleton() {
   return (
-    <div className={cardClass}>
-      <div className="h-10 border-b border-zinc-200 bg-zinc-50/80 dark:border-zinc-800 dark:bg-zinc-900" />
-      <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
-        {[0, 1, 2, 3].map((row) => (
-          <div key={row} className="flex items-center gap-6 px-5 py-4">
+    <Card className="gap-0 py-0">
+      <CardHeader className="border-b py-4">
+        <Skeleton className="h-4 w-28" />
+        <Skeleton className="h-3 w-40" />
+      </CardHeader>
+      <CardContent className="divide-y px-0">
+        {[0, 1, 2, 3, 4].map((row) => (
+          <div key={row} className="flex items-center gap-6 px-6 py-4">
             <div className="flex-1 space-y-2">
-              <div className="h-3.5 w-40 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
-              <div className="h-3 w-20 animate-pulse rounded bg-zinc-100 dark:bg-zinc-800/60" />
+              <Skeleton className="h-3.5 w-40" />
+              <Skeleton className="h-3 w-20" />
             </div>
-            <div className="h-5 w-20 animate-pulse rounded bg-zinc-100 dark:bg-zinc-800/60" />
-            <div className="h-3.5 w-14 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
-            <div className="h-8 w-36 animate-pulse rounded-lg bg-zinc-100 dark:bg-zinc-800/60" />
+            <Skeleton className="h-5 w-20" />
+            <Skeleton className="h-3.5 w-14" />
+            <Skeleton className="h-7 w-36" />
           </div>
         ))}
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 }

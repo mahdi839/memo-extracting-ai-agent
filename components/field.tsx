@@ -1,13 +1,7 @@
 import type { ReactNode } from "react";
-
-const controlBase =
-  "block w-full rounded-lg border bg-white px-3 text-sm text-zinc-900 shadow-xs transition placeholder:text-zinc-400 focus:ring-4 focus:outline-none dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500";
-
-const controlNormal =
-  "border-zinc-300 focus:border-indigo-500 focus:ring-indigo-500/15 dark:border-zinc-700 dark:focus:border-indigo-400";
-
-const controlInvalid =
-  "border-red-400 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500/60";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 type FieldShellProps = {
   id: string;
@@ -22,19 +16,19 @@ function FieldShell({ id, label, required, hint, errors, children }: FieldShellP
   const hasErrors = Boolean(errors?.length);
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+    <div className="grid gap-2">
+      <Label htmlFor={id}>
         {label}
-        {required && <span className="ml-0.5 text-red-500">*</span>}
-      </label>
+        {required && <span className="text-destructive">*</span>}
+      </Label>
       {children}
       {hasErrors
         ? errors?.map((error) => (
-            <p key={error} id={`${id}-error`} className="text-xs font-medium text-red-600 dark:text-red-400">
+            <p key={error} id={`${id}-error`} className="text-xs font-medium text-destructive">
               {error}
             </p>
           ))
-        : hint && <p className="text-xs text-zinc-500 dark:text-zinc-400">{hint}</p>}
+        : hint && <p className="text-xs text-muted-foreground">{hint}</p>}
     </div>
   );
 }
@@ -69,7 +63,7 @@ export default function Field({
 
   return (
     <FieldShell id={id} label={label} required={required} hint={hint} errors={errors}>
-      <input
+      <Input
         id={id}
         name={name}
         type={type}
@@ -80,7 +74,7 @@ export default function Field({
         min={min}
         aria-invalid={hasErrors || undefined}
         aria-describedby={hasErrors ? `${id}-error` : undefined}
-        className={`${controlBase} h-10 ${hasErrors ? controlInvalid : controlNormal}`}
+        className="h-10 bg-white"
       />
     </FieldShell>
   );
@@ -110,14 +104,14 @@ export function TextareaField({
 
   return (
     <FieldShell id={id} label={label} hint={hint} errors={errors}>
-      <textarea
+      <Textarea
         id={id}
         name={name}
         rows={rows}
         defaultValue={defaultValue}
         placeholder={placeholder}
         aria-invalid={hasErrors || undefined}
-        className={`${controlBase} resize-y py-2.5 ${hasErrors ? controlInvalid : controlNormal}`}
+        className="bg-white"
       />
     </FieldShell>
   );
