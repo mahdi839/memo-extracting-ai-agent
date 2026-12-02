@@ -32,7 +32,7 @@ export default function NewProductPage() {
     <div className="w-full px-4 py-6 md:px-6 lg:px-8">
       <BackButton href="/products" label="Back to products" />
       <div className="mx-auto mt-4 w-full max-w-5xl">
-        <PageHeader icon={PackagePlus} title="Add product" />
+        <PageHeader icon={PackagePlus} title="Add product" centered />
         <Suspense fallback={<FormSkeleton />}>
           <NewProductForm />
         </Suspense>

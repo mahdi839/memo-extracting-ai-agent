@@ -10,6 +10,7 @@ type PageHeaderProps = {
   backLabel?: string;
   action?: ReactNode;
   icon?: LucideIcon;
+  centered?: boolean;
 };
 
 export default function PageHeader({
@@ -19,6 +20,7 @@ export default function PageHeader({
   backLabel = "Back",
   action,
   icon: Icon,
+  centered = false,
 }: PageHeaderProps) {
   return (
     <div className="mb-5">
@@ -31,8 +33,12 @@ export default function PageHeader({
           {backLabel}
         </Link>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
+      <div
+        className={`flex flex-wrap items-center gap-4 ${
+          centered ? "justify-center text-center" : "justify-between"
+        }`}
+      >
+        <div className={`flex items-center gap-4 ${centered ? "flex-col sm:flex-row" : ""}`}>
           {Icon && (
             <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/25">
               <Icon className="size-6" />
