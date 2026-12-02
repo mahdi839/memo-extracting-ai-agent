@@ -44,7 +44,10 @@ export async function createProduct(
             error instanceof Prisma.PrismaClientKnownRequestError &&
             error.code === "P2002"
         ) {
-            return { errors: { sku: ["A product with this SKU already exists"] } };
+            return { 
+                errors: { sku: ["A product with this SKU already exists"] },
+                 values
+                };
         }
         throw error;
     }
