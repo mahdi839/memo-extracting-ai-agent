@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
+import PageHeader from "@/components/page-header";
 import ProductForm from "../product-form";
+import FormSkeleton from "../form-skeleton";
 import { createProduct } from "../actions";
+
+export const metadata: Metadata = {
+  title: "Add product",
+};
 
 async function NewProductForm() {
   const categories = await prisma.category.findMany({
@@ -20,11 +27,16 @@ async function NewProductForm() {
 
 export default function NewProductPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl p-8">
-      <h1 className="mb-6 text-2xl font-bold">Add product</h1>
-      <Suspense fallback={<p className="text-gray-500">Loading form...</p>}>
+    <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+      <PageHeader
+        title="Add product"
+        description="Create a new product in your catalog."
+        backHref="/products"
+        backLabel="Products"
+      />
+      <Suspense fallback={<FormSkeleton />}>
         <NewProductForm />
       </Suspense>
-    </main>
+    </div>
   );
 }
