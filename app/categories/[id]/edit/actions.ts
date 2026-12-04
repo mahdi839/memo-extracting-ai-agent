@@ -31,5 +31,5 @@ export async function updateCategory(
 
   revalidatePath("/categories");
   revalidatePath("/products");
-  redirect("/categories");
+  redirect("/categories?success=category-updated");
 }

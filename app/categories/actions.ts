@@ -33,5 +33,5 @@ export async function createCategory(
   }
 
   revalidatePath("/categories");
-  redirect("/categories");
+  redirect("/categories?success=category-created");
 }

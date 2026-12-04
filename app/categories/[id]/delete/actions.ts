@@ -9,5 +9,5 @@ export async function deleteCategory(id: number) {
 
   revalidatePath("/categories");
   revalidatePath("/products");
-  redirect("/categories");
+  redirect("/categories?success=category-deleted");
 }
