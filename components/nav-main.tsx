@@ -2,14 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Package } from "lucide-react";
+import { Package,Tags } from "lucide-react";
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-const items = [{ title: "Products", href: "/products", icon: Package }];
+const items = [
+  { title: "Products", href: "/products", icon: Package },
+  { title: "Categories", href: "/categories", icon: Tags },
+];
 
 export function NavMainList({ pathname }: { pathname: string | null }) {
   return (
